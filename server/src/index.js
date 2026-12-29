@@ -5,7 +5,17 @@ import { pool } from './db.js';
 import { evaluateCompatibility } from './compatibility.js';
 dotenv.config();
 const app = express();
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' }));
+const allowedOrigins = (process.env.CLIENT_ORIGINS || process.env.CLIENT_ORIGIN || 'http://localhost:5173,https://pradeep08-coder.github.io')
+  .split(',')
+  .map(origin => origin.trim())
+  .filter(Boolean);
+app.use(cors({
+  origin(origin, callback) {
+    // Requests without an Origin header (health checks and server-to-server calls) are allowed.
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    return callback(new Error('Origin not allowed by CargoShare API CORS policy.'));
+  }
+}));
 app.use(express.json());
 const port = Number(process.env.PORT || 4000);
 
