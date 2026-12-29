@@ -1,4 +1,5 @@
 name: Deploy CargoShare frontend to GitHub Pages
+# Rebuild after the production API configuration fix.
 
 on:
   push:
