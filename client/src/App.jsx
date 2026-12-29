@@ -3,7 +3,6 @@ import { Anchor, ArrowDownUp, BadgeCheck, Box, Building2, CalendarDays, Check, C
 
 // Local development uses localhost; production builds use the deployed Render API.
 const API = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:4000/api' : 'https://cargoshare-api.onrender.com/api');
-const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 const demoTrader = { name: 'Priya Sharma', email: 'priya@trader.demo' };
 const money = n => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(n||0));
 const date = d => new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
