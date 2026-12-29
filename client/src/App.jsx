@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Anchor, ArrowDownUp, BadgeCheck, Box, Building2, CalendarDays, Check, CheckCircle2, ChevronRight, CircleAlert, ClipboardList, Compass, Container, CreditCard, Filter, LayoutDashboard, LogOut, MapPin, Menu, MessageCircle, Package, Plus, Search, ShieldCheck, Ship, Sparkles, Truck, Users, X } from 'lucide-react';
 
+// Local development uses localhost; production builds use the deployed Render API.
+const API = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:4000/api' : 'https://cargoshare-api.onrender.com/api');
 const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 const demoTrader = { name: 'Priya Sharma', email: 'priya@trader.demo' };
 const money = n => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(n||0));
